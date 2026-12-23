@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-174 -174 348 348">
+  <defs>
+    <radialGradient id="rubber">
+      <stop offset=".65" stop-color="#121114"/>
+      <stop offset=".83" stop-color="#393639"/>
+      <stop offset=".95" stop-color="#262427"/>
+      <stop offset="1" stop-color="#100e11"/>
+    </radialGradient>
+    <path id="spoke" d="M-15-23L-6-97 15-105 9-25Z" fill="#b9b8ba" stroke="#494750" stroke-width="5"/>
+  </defs>
+  <circle r="174" fill="url(#rubber)"/>
+  <circle r="160" fill="none" stroke="#18171b" stroke-width="21" stroke-dasharray="4 32"/>
+  <circle r="114" fill="#17181e" stroke="#e4e0db" stroke-width="10"/>
+  <circle r="103" fill="none" stroke="#747078" stroke-width="7"/>
+  <use href="#spoke"/>
+  <use href="#spoke" transform="rotate(72)"/>
+  <use href="#spoke" transform="rotate(144)"/>
+  <use href="#spoke" transform="rotate(216)"/>
+  <use href="#spoke" transform="rotate(288)"/>
+  <circle r="57" fill="#403f46" stroke="#88848a" stroke-width="8"/>
+  <circle r="137" fill="none" stroke="#ffcb23" stroke-width="15" stroke-linecap="round" stroke-dasharray="92 338.4"/>
+</svg>

@@ -1,0 +1,203 @@
+.hero.wrap {padding-bottom:86px}
+#services {
+  position:relative;
+  background:#fff;
+  padding:34px 0 124px;
+}
+#services::before {
+  content:"";
+  position:absolute;
+  inset:auto 0 calc(100% - 1px);
+  height:clamp(28px,4vw,54px);
+  background:url(snowdrifts.svg) center/100% 100% no-repeat;
+}
+#services-title {
+  font-size:clamp(32px,4.4vw,52px);
+  letter-spacing:-.045em;
+  line-height:1.04;
+  text-wrap:balance;
+  margin:0;
+}
+.services-intro {font-size:18px;margin:12px 0 30px;text-wrap:pretty}
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:22px;
+  align-items:start;
+}
+.service-card {
+  --pad:clamp(15px,1.8vw,22px);
+  display:grid;
+  grid-row:span 7;
+  grid-template-rows:subgrid;
+  min-width:0;
+}
+.service-info,.service-card details {box-shadow:5px 5px 0 var(--ink)}
+.service-info {
+  display:grid;
+  grid-row:span 6;
+  grid-template-rows:subgrid;
+  border:2px solid var(--ink);
+  border-bottom:none;
+  border-radius:20px 20px 0 0;
+  background:var(--paper);
+  overflow:hidden;
+  min-width:0;
+}
+.service-art {
+  position:relative;
+  isolation:isolate;
+  aspect-ratio:2.025;
+  background:url(services-web.webp) center / 100% auto no-repeat;
+  border-bottom:2px solid;
+}
+[data-service=lavka] .service-art {background-position:center bottom}
+/* Keep the marks aligned to the printed surfaces in each panel of services-web.webp. */
+.service-art::after {
+  content:"";
+  position:absolute;
+  aspect-ratio:1;
+  background:center / contain no-repeat;
+}
+[data-service=food] .service-art::after {
+  background-image:url(eda.png);
+  width:20%;
+  left:37.5%;
+  top:40%;
+  filter:grayscale(1) contrast(1.7);
+  opacity:.91;
+  mix-blend-mode:multiply;
+  transform:skewY(3deg);
+}
+[data-service=lavka] .service-art::after {
+  background-image:url(lavka-mark.svg);
+  width:24%;
+  left:34%;
+  top:39%;
+  opacity:.95;
+  transform:rotate(5deg);
+}
+.service-card h3 {
+  margin:20px var(--pad) 10px;
+  font-size:clamp(23px,2.4vw,30px);
+  line-height:1.1;
+  letter-spacing:-.045em;
+}
+.service-card h3 a {text-decoration:none}
+.service-card h3 a:hover {text-decoration:underline;text-underline-offset:4px}
+.service-card p {
+  margin:0 var(--pad) 16px;
+  line-height:1.38;
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+.service-transport {border-top:1px solid #d5cfbc;padding-top:14px}
+.service-transport strong {display:block;margin-bottom:4px}
+.service-plus,.service-minus {position:relative;padding-left:34px}
+.service-plus span,.service-minus span {
+  position:absolute;
+  left:0;
+  top:0;
+  width:24px;
+  height:24px;
+  background:#d2f2d9;
+  color:#096433;
+  border-radius:50%;
+  font-size:0;
+  display:grid;
+  place-content:center;
+}
+.service-minus span {background:#ffe0d7;color:#ae2915}
+.service-plus span::before,.service-minus span::before {content:"+";font:700 20px/1 Arial}
+.service-minus span::before {content:"−"}
+.service-card details>a {
+  margin:4px var(--pad) 20px;
+  justify-self:start;
+  font-size:15px;
+  font-weight:700;
+  text-underline-offset:3px;
+}
+.service-card details {
+  align-self:start;
+  min-width:0;
+  background:white;
+  border:2px solid;
+  border-radius:0 0 20px 20px;
+  overflow:hidden;
+}
+.service-card summary {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  padding:16px var(--pad);
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+}
+.service-card summary::-webkit-details-marker {display:none}
+.service-card summary::after {
+  content:"";
+  width:8px;
+  height:8px;
+  margin:-4px 3px 0 auto;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
+.service-card details[open] summary::after {transform:rotate(225deg);margin-top:5px}
+.service-card summary:hover,.service-card details[open] summary {background:var(--yellow)}
+.service-card summary:focus-visible {outline:3px solid #086bc0;outline-offset:-4px}
+.service-card summary span {font-size:14px;font-weight:400}
+.service-card details>a {display:inline-block;font-size:14px}
+.place-picker {padding:16px var(--pad) 8px}
+.place-picker input {
+  width:100%;
+  height:44px;
+  padding:0 12px;
+  background:#fff;
+  font:inherit;
+  border:1px solid #888;
+  border-radius:9px;
+}
+.place-picker output {display:block;margin:10px 0 4px;color:#575757;font-size:14px}
+.place-picker ul {
+  max-height:218px;
+  margin:0;
+  padding:0;
+  overflow:auto;
+  list-style:none;
+  scrollbar-color:#888 #eee;
+}
+.place-picker li {padding:6px 0;border-bottom:1px solid #eee}
+.service-apply {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:28px;
+  margin-top:38px;
+}
+.service-apply p {margin:0;max-width:570px;text-wrap:pretty}
+.service-apply .cta {flex:none;text-align:center;line-height:1.25;justify-content:center}
+@media(max-width:950px){
+  .service-grid {column-gap:15px}
+  .service-card {--pad:13px;font-size:15px}
+  .service-card summary {gap:5px}
+  .service-card h3 {font-size:22px}
+  .service-apply .cta {flex:0 1 420px}
+  .service-apply p {flex:1}
+}
+@media(max-width:800px){
+  #services {padding:24px 0 104px}
+  .services-intro {margin-bottom:22px;font-size:16px}
+  .service-grid {grid-template-columns:minmax(0,1fr);row-gap:26px}
+  .service-card {display:block;--pad:20px;font-size:16px}
+  .service-info {display:block}
+  .service-card h3 {font-size:26px}
+  .service-apply {display:grid;gap:18px;margin-top:30px}
+  .service-apply .cta {justify-self:start}
+  #services .wrap {max-width:570px}
+}
+@media(max-width:380px){
+  .service-card {--pad:15px}
+  .service-card h3 {font-size:24px}
+}

@@ -1,0 +1,439 @@
+/* Snow behind the two light sections. Keep controls and cards opaque. */
+#top :is(#services,#start) {
+  background:
+    linear-gradient(#fff,transparent 58px),
+    url(snowfield.svg) center top / clamp(660px,100vw,1440px) auto repeat,
+    linear-gradient(#f1f9ffed,#f1f9ffed),
+    #e8f6ff url(rime-web.webp) center / 680px 540px repeat;
+}
+.chapter-edge {display:none}
+html:where([data-design]:not([data-design=original])) #top {
+  --space:clamp(94px,9vw,136px);
+  --heading:clamp(34px,4.2vw,56px);
+}
+html:where([data-design]:not([data-design=original])) #top > section {
+  position:relative;
+  padding:44px 0 var(--space);
+  scroll-margin-top:var(--space);
+}
+html[data-design]:not([data-design=original]) #top .hero {padding-bottom:var(--space)}
+html[data-design]:not([data-design=original]) #top > section::before {content:none}
+html[data-design]:not([data-design=original]) #top .benefits-body {padding-block:0}
+html[data-design]:not([data-design=original]) #top #start {padding-bottom:64px}
+html[data-design]:not([data-design=original]) .chapter-edge {
+  display:block;
+  position:absolute;
+  inset:0 0 auto;
+  pointer-events:none;
+}
+.chapter-edge::before,.chapter-edge::after {content:"";position:absolute}
+/* 600 x 320 windows in the 1536 x 1024 winter illustration sheet */
+:is([data-look=snow],[data-look=coins],[data-look=gifts]) .chapter-edge::before,
+:is([data-look=snow],[data-look=coins],[data-look=gifts]) .chapter-edge::after {
+  aspect-ratio:600/320;
+  background:url(winter-edges-web.webp) var(--sprite-x,8.97%) var(--sprite-y,2.84%) / 256% auto no-repeat;
+}
+#top section .chapter-title {
+  width:100%;
+  margin:0 auto;
+  position:relative;
+  font:bold var(--heading)/1.07 Arial,Helvetica,sans-serif;
+  letter-spacing:-.05em;
+  text-wrap:balance;
+  grid-column:1/-1;
+}
+.chapter-title b {font-weight:inherit}
+.chapter-title em {font-style:inherit;position:relative}
+#top #benefits .chapter-title {max-width:1120px;padding-inline:28px;margin-bottom:38px}
+#top #start .chapter-title {margin-bottom:34px}
+
+/* Snow-covered village */
+#top #bonus {--space:clamp(98px,12vw,174px)}
+[data-look=snow] .chapter-edge {
+  height:clamp(60px,7vw,100px);
+  top:0;
+  transform:translateY(-56%);
+}
+[data-look=snow] .chapter-edge span {
+  position:absolute;
+  inset:0;
+  background:url(winter-hills.svg) center/100% 100% no-repeat;
+}
+[data-look=snow] .chapter-edge::before,
+[data-look=snow] .chapter-edge::after {
+  z-index:1;
+  width:clamp(145px,22vw,330px);
+  bottom:29%;
+}
+[data-look=snow] .chapter-edge::before {left:2%;--sprite-x:91.03%;--sprite-y:49.43%}
+[data-look=snow] .chapter-edge::after {
+  right:2%;
+  transform:scale(.85);
+  transform-origin:right bottom;
+  --sprite-y:95%;
+}
+#top [data-look=snow] .chapter-title {text-align:center;color:#0b3047;font-weight:900}
+[data-look=snow] .chapter-title > span {position:relative;display:inline-block}
+[data-look=route] .chapter-title em {display:inline-block}
+[data-look=snow] .chapter-title > span::after {
+  content:"";
+  position:absolute;
+  left:-3%;
+  width:106%;
+  height:.28em;
+  bottom:-.26em;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 18' preserveAspectRatio='none'%3E%3Cpath d='M4 13Q90 -4 234 3Q315 8 295 12C170 5 103 8 8 17Q-5 18 4 13' fill='%23f04428'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+#top #start[data-look=snow] .chapter-title {margin-bottom:46px}
+
+/* Courier route */
+#top {--bike-px:101.33}
+#top .hero {--space:calc(var(--bike-px) * 1px + 22px)}
+#top [data-look=route] {--heading:clamp(32px,4vw,54px);--space:clamp(96px,9.5vw,142px)}
+[data-look=route] .chapter-edge {
+  height:clamp(60px,7vw,110px);
+  overflow-x:clip;
+  transform:translateY(-50%);
+}
+.route-road {display:block;width:100%;height:100%}
+.route-courier {
+  position:absolute;
+  pointer-events:auto;
+  cursor:pointer;
+  padding:0;
+  border:0;
+  background:none;
+  width:calc(var(--bike-px) * 1px / 1.5);
+  left:0;
+  top:0;
+  transform-origin:50.8% 100%;
+  transform:translate(-110%,-100%);
+}
+.route-courier svg {position:relative;display:block;width:100%;height:auto}
+.route-courier:focus-visible {outline:3px solid #0056a6;outline-offset:2px;border-radius:20px}
+/* Rotate the wheels independently of the SVG frame, in its 1254-unit coordinates. */
+.rolling-wheel {position:absolute;bottom:0;width:calc(34800% / 1254);aspect-ratio:1}
+.rear-wheel {left:calc(4000% / 1254)}
+.front-wheel {right:calc(2000% / 1254)}
+@media(max-width:1050px) {
+  #top {--bike-px:85.33}
+}
+@media(max-width:560px) {
+  #top {--bike-px:73.33}
+}
+#top [data-look=route] .chapter-title {
+  font-weight:900;
+  font-style:italic;
+  line-height:1.13;
+}
+[data-look=route] .chapter-title em {
+  isolation:isolate;
+  padding:0 .14em .04em .08em;
+  color:var(--yellow);
+}
+[data-look=route] .chapter-title em::before {
+  content:"";
+  position:absolute;
+  inset:.03em -.04em -.03em;
+  background:var(--ink);
+  border-radius:.11em;
+  transform:rotate(-1.7deg);
+  z-index:-1;
+}
+#top [data-look=route] .services-intro {margin-top:20px}
+
+/* Alpine skyline */
+#top #services:has(+ [data-look=lift]) {--space:clamp(96px,11.8vw,148px)}
+#top > section[data-look=lift] {padding-top:clamp(54px,5.6vw,86px)}
+[data-look=lift] .chapter-edge {
+  height:clamp(78px,10.2vw,148px);
+  transform:translateY(-60%);
+  background:radial-gradient(ellipse 75% 54% at 50% 20%,#fff 98.5%,transparent 100%);
+}
+[data-look=lift] .chapter-edge span {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:url(ski-lift.svg) center top / auto 98% repeat-x;
+}
+[data-look=lift] .chapter-edge::before,[data-look=lift] .chapter-edge::after {
+  bottom:14%;
+  width:min(39%,440px);
+  aspect-ratio:480/156;
+  background:url(ski-peaks.svg) left bottom / contain no-repeat;
+  mask-image:linear-gradient(#000 83%,transparent);
+}
+[data-look=lift] .chapter-edge::after {right:0;transform:scaleX(-1)}
+#top [data-look=lift] .chapter-title,#top [data-look=gifts] .chapter-title {
+  text-align:center;
+  color:#0a2b41;
+  font-weight:900;
+}
+[data-look=lift] .chapter-title b {
+  background:linear-gradient(transparent 65%,var(--yellow) 65% 90%,transparent 90%);
+}
+
+/* Fair Isle scarf */
+#top > #benefits[data-look=scarf] {
+  --rise:min(6.4vw,112px);
+  --band:clamp(44px,5vw,68px);
+  padding-top:0;
+  margin-top:calc(-1 * var(--rise));
+  background:none;
+}
+#benefits[data-look=scarf]::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  clip-path:var(--arch);
+}
+#top #services:has(+ [data-look=scarf]) {padding-bottom:calc(var(--space) + min(3.2vw,56px))}
+[data-look=scarf] .chapter-edge {
+  height:var(--band);
+  transform:translateY(-50%);
+  filter:drop-shadow(0 5px 0 #711128) drop-shadow(0 5px 5px #062e482b);
+}
+[data-look=scarf] .chapter-edge svg {display:block;width:100%;height:100%;overflow:visible}
+.scarf-heading {display:none}
+#top #benefits[data-look=scarf] .chapter-title {
+  width:clamp(380px,46vw,660px);
+  max-width:90%;
+  padding:0;
+  transform:translateY(-50%);
+  margin-bottom:calc(var(--rise) * .5 - .42em);
+  filter:drop-shadow(0 5px 5px #64112336);
+}
+[data-look=scarf] .chapter-title span {display:none}
+[data-look=scarf] .scarf-heading {display:block;width:100%;height:auto}
+.scarf-heading text {
+  font:bold 39px Arial,Helvetica,sans-serif;
+  letter-spacing:-1.17px;
+  fill:#fff5da;
+  text-shadow:0 3px #661223;
+}
+
+/* Stacks of coins on a gold arc */
+#top > section[data-look=coins] {padding-top:clamp(44px,4.7vw,72px)}
+[data-look=coins] .chapter-edge {
+  height:clamp(80px,9vw,136px);
+  transform:translateY(-55%);
+  background:radial-gradient(ellipse 70% 55% at 50% 0,transparent 96%,#fff5b3 97% 103%,#ffb300 104% 112%,var(--yellow) 113%,transparent 160%);
+}
+[data-look=coins] .chapter-edge::before,[data-look=coins] .chapter-edge::after {
+  width:clamp(126px,16vw,244px);
+  --sprite-x:91.03%;
+  bottom:9%;
+  left:6%;
+}
+[data-look=coins] .chapter-edge::after {right:5%;left:auto;transform:scaleX(-1) scale(.8)}
+@font-face {
+  font-family:"Russo One";
+  src:url(russo-one-cyrillic.woff2) format("woff2");
+  font-display:swap;
+  font-weight:400;
+}
+#top [data-look=coins] #calc-title {
+  font:400 clamp(32px,4.35vw,58px)/1.13 "Russo One",Arial,sans-serif;
+  letter-spacing:-.025em;
+  text-align:center;
+  color:#000;
+}
+[data-look=coins] .chapter-title em {
+  display:inline-block;
+  transform:skewX(-8deg);
+  color:inherit;
+  white-space:nowrap;
+}
+@media(max-width:760px){
+  #top [data-look=coins] #calc-title {font-size:clamp(26px,8.3vw,40px)}
+  #top [data-look=coins] #calc-title b {display:block}
+}
+#top [data-look=coins] .calc-intro,#top [data-look=receipt] .calc-intro {
+  text-align:center;
+  text-wrap:balance;
+  max-width:680px;
+  margin:16px auto 30px;
+}
+
+/* Thermal paper */
+#top > section[data-look=receipt] {padding-top:1px}
+[data-look=receipt] .chapter-edge {
+  height:32px;
+  transform:translateY(-50%);
+  background:linear-gradient(135deg,#fff 50%,transparent 51%) left bottom / 22px 12px repeat-x,
+             linear-gradient(225deg,#fff 50%,transparent 51%) left bottom / 22px 12px repeat-x,
+             linear-gradient(white 65%,transparent 65%);
+  filter:drop-shadow(0 3px 0 #603c1730);
+}
+#top [data-look=receipt] .chapter-title {
+  width:fit-content;
+  max-width:100%;
+  text-align:center;
+  padding:.68em 2.8em;
+  font:bold clamp(24px,3.25vw,44px)/1.07 "Courier New",monospace;
+  letter-spacing:-.07em;
+  border:2px solid;
+  border-radius:5px;
+  background:#fffef6;
+  box-shadow:5px 5px 0 var(--ink);
+  transform:translateY(-50%) rotate(-1.2deg);
+}
+[data-look=receipt] .chapter-title::before,[data-look=receipt] .chapter-title::after {
+  content:"";
+  position:absolute;
+  inset:18% auto 18% .55em;
+  width:1.6em;
+  background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 7px,currentColor 7px 11px,transparent 11px 14px,currentColor 14px 15px,transparent 15px 19px);
+}
+[data-look=receipt] .chapter-title::after {left:auto;right:.55em;transform:scaleX(-1)}
+#top [data-look=receipt] .calc-intro {margin-top:calc(10px - 2vw)}
+
+/* Wrapped presents */
+#top > section[data-look=gifts] {padding-top:clamp(50px,5vw,84px)}
+[data-look=gifts] .chapter-edge {
+  height:clamp(22px,2.4vw,36px);
+  transform:translateY(-50%);
+  background:linear-gradient(#a5150f,#ff654d 10%,#ffdb76 12% 18%,#ff4a30 20%,#cb1619 80%,#ffc658 82% 88%,#bb1914 90%,#8c0c05);
+  box-shadow:0 5px 0 #03254120;
+}
+[data-look=gifts] .chapter-edge::before,[data-look=gifts] .chapter-edge::after {
+  width:clamp(136px,18vw,276px);
+  --sprite-y:49.43%;
+  bottom:50%;
+  left:5%;
+  transform:translateY(38%);
+}
+[data-look=gifts] .chapter-edge::after {left:auto;right:5%;transform:translateY(37%) scale(-.87,.87)}
+[data-look=gifts] .chapter-title em {
+  text-shadow:0 .06em #fff;
+  color:#b51922;
+  -webkit-text-stroke:.13em white;
+  paint-order:stroke fill;
+}
+
+/* A perforated coupon */
+#top > section[data-look=coupon] {padding-top:1px}
+[data-look=coupon] .chapter-edge {
+  height:38px;
+  transform:translateY(-50%);
+  background:radial-gradient(circle,#fff 24%,transparent 27%) center / 28px 28px repeat-x,#6733ae;
+  border-block:3px solid #40197c;
+}
+#top [data-look=coupon] .chapter-title {
+  transform:translateY(-50%) rotate(1deg);
+  width:fit-content;
+  max-width:100%;
+  font-size:clamp(23px,3.1vw,44px);
+  padding:.72em 2.85em;
+  text-align:center;
+  color:white;
+  background:linear-gradient(170deg,#7a43d3,#4a208d);
+  border-radius:.4em;
+  mask-image:radial-gradient(circle at 0 50%,transparent .29em,black .31em),
+             radial-gradient(circle at 100% 50%,transparent .29em,black .31em);
+  mask-composite:intersect;
+}
+[data-look=coupon] .chapter-title em {color:#ffe355}
+[data-look=coupon] .chapter-title::before,[data-look=coupon] .chapter-title::after {
+  content:"%" / "";
+  position:absolute;
+  inset:0 auto 0 0;
+  display:grid;
+  place-items:center;
+  color:#ffed93;
+  font:bold 1.35em/1 Arial,sans-serif;
+  width:1.72em;
+  border-right:2px dashed #fff8;
+}
+[data-look=coupon] .chapter-title::after {left:auto;right:0;border-left:2px dashed #fff8;border-right:none}
+#top [data-look=coupon] .offers {margin-top:0}
+
+/* Holiday lights and a stitched satin ribbon */
+
+#top > section[data-look=festive] {padding-top:12px}
+[data-look=festive] .chapter-edge {
+  height:clamp(70px,8.5vw,112px);
+  transform:translateY(-48%);
+  background:linear-gradient(180deg,transparent 45%,#fff 46%,#fff 52%,transparent 53%);
+}
+[data-look=festive] .chapter-edge::before {
+  inset:0;
+  background:url(holiday-lights.svg) center/auto 100% repeat-x;
+}
+#top section[data-look=festive] .chapter-title {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto;
+  height:clamp(90px,8vw,110px);
+  width:fit-content;
+  max-width:100%;
+  transform:translateY(-45%) rotate(-1.5deg);
+  text-align:center;
+  color:white;
+  font-size:clamp(27px,3.35vw,46px);
+  line-height:1.05;
+  letter-spacing:-.04em;
+  filter:drop-shadow(0 5px 0 #66120740);
+  padding:0;
+}
+#top [data-look=festive] .chapter-title span {
+  max-width:90%;
+  position:relative;
+  background:linear-gradient(#ff6147,#ed3624 25%,#d82717 76%,#be2014);
+  border:2px solid #aa1e10;
+  box-shadow:inset 0 2px 1px #ffae88,inset 0 -3px 0 #b1180b,0 3px 0 #961809;
+  border-radius:12px;
+  padding:.42em 1.15em .51em;
+  text-shadow:0 2px 0 #991a13;
+}
+[data-look=festive] .chapter-title span::before {
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1.5px dashed #ffda92;
+  border-radius:6px;
+}
+[data-look=festive] .chapter-title::before,[data-look=festive] .chapter-title::after {
+  content:"";
+  width:1.9em;
+  height:1.56em;
+  background:linear-gradient(65deg,#e62915 20%,#b5170f 65%,#800d04 66%);
+  clip-path:polygon(0 2%,100% 8%,100% 84%,0 100%,25% 52%);
+  position:relative;
+  z-index:-1;
+  flex:none;
+  transform:translateY(.45em);
+  margin-right:-.93em;
+}
+[data-look=festive] .chapter-title::after {transform:translateY(.45em) scaleX(-1);margin:0 0 0 -.93em}
+#top #benefits[data-look=festive] .chapter-title {width:fit-content;max-width:96%;padding:0;margin-bottom:-10px}
+#top [data-look=festive] .offers {margin-top:-6px}
+#top [data-look=festive] .calc-intro {
+  text-align:center;
+  max-width:700px;
+  margin:-14px auto 30px;
+  text-wrap:balance;
+}
+@media(max-width:760px){
+  #top section:is([data-look=lift],[data-look=coins],[data-look=gifts]) .chapter-title {font-size:clamp(27px,6.7vw,34px)}
+  #top #benefits[data-look=scarf] .chapter-title {max-width:86%;margin-bottom:calc(var(--rise) * .5)}
+  [data-look=lift] .chapter-edge::before,[data-look=lift] .chapter-edge::after {width:50%}
+  [data-look=coins] .chapter-edge::before,[data-look=gifts] .chapter-edge::before {left:0}
+  [data-look=coins] .chapter-edge::after,[data-look=gifts] .chapter-edge::after {right:0}
+  #top [data-look=receipt] .chapter-title {padding:.6em 1.4em;font-size:clamp(20px,5vw,26px)}
+  [data-look=receipt] .chapter-title::before,[data-look=receipt] .chapter-title::after {width:.65em}
+  #top [data-look=receipt] .calc-intro {margin-top:-6px}
+  #top [data-look=coupon] .chapter-title {padding:.76em 2em;font-size:clamp(19px,4.9vw,26px)}
+  [data-look=coupon] .chapter-title::before,[data-look=coupon] .chapter-title::after {font-size:1em;width:1.7em}
+  html[data-design]:not([data-design=original]) #top > section {scroll-margin-top:96px}
+  #top > section[data-look=snow] {padding-top:32px}
+  #top #benefits .chapter-title {padding-inline:20px}
+  html #top #start .chapter-title {margin-bottom:8px}
+  #top section[data-look=festive] .chapter-title {font-size:clamp(21px,5.6vw,29px)}
+  #top [data-look=festive] .chapter-title span {max-width:87%;padding:.55em .75em .65em}
+  #top [data-look=route] .chapter-title {font-size:clamp(22px,6.8vw,34px)}
+  #top [data-look=snow] .chapter-title {font-size:clamp(28px,7.6vw,36px)}
+  [data-look=snow] .chapter-edge::before,[data-look=snow] .chapter-edge::after {max-width:53%}
+}

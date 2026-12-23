@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 148" fill="none">
+  <defs>
+    <linearGradient id="glass" x2="0.5" y2="1">
+      <stop stop-color="#106080"/><stop offset="1" stop-color="#09324d"/>
+    </linearGradient>
+    <g id="support">
+      <path d="M-3 15H3L7 106H-7Z" fill="#699eb6"/>
+      <path d="M0 16H3L7 106H0Z" fill="#407493"/>
+      <rect x="-20" y="9" width="40" height="9" rx="4" fill="#14283a"/>
+      <rect x="-19" y="7" width="38" height="5" rx="2.5" fill="#cdefff"/>
+      <path d="M-19 107Q0 96 19 107" fill="#fff"/>
+    </g>
+    <g id="cabin">
+      <path d="M-16 0H16M0 0Q15 0 10 10L0 19V31" stroke="#122d43" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-31 31Q-29 22-18 22H18Q29 22 31 31L36 64Q38 86 21 86H-21Q-38 86-36 64Z" fill="currentColor" stroke="#14283a" stroke-width="3"/>
+      <path d="M-30 30L-35 60Q1 65 35 60L30 30Z" fill="url(#glass)"/>
+      <path fill="#94e9ff" opacity=".55" d="M-23 32H-12L-29 58H-32L-30 45ZM-7 32H-3L-20 58H-24ZM16 32H24L7 59H1Z"/>
+      <path d="M0 31V62M-19 31L-22 60M19 31L22 60" stroke="#13273c" stroke-width="3.5"/>
+      <path d="M-33 64Q1 69 33 64" stroke="#fff9dc" stroke-width="3"/>
+      <path d="M-28 25Q-26 20-16 20H18Q28 20 29 25H-28Z" fill="#fff" stroke="#18384b" stroke-width="2"/>
+      <path d="M-10 76H10M0 72V80" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#support"/><use href="#support" x="640"/>
+  <path d="M0 12Q320 98 640 12" stroke="#14283a" stroke-width="3"/>
+  <use href="#cabin" transform="translate(113 37) scale(.84)" color="#ffc72a"/>
+  <use href="#cabin" transform="translate(343 55)" color="#f54227"/>
+  <use href="#cabin" transform="translate(543 34) scale(.62)" color="#ffc72a"/>
+</svg>

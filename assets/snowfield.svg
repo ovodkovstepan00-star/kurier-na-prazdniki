@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <defs>
+    <linearGradient id="bank" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".23" stop-color="#f8fcff"/>
+      <stop offset=".62" stop-color="#e0f2ff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#deeffc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#8ec7ed" stop-opacity="0"/>
+      <stop offset="1" stop-color="#a3d2f3" stop-opacity=".56"/>
+    </linearGradient>
+    <g id="drift">
+      <path fill="url(#shade)" d="M0 70Q160 92 340 48T720 60C930 102 1040 48 1200 70V0H0Z"/>
+      <path fill="url(#bank)" d="M0 70Q160 92 340 48T720 60C930 102 1040 48 1200 70V182H0Z"/>
+    </g>
+    <path id="glint" d="M0-10Q1-1 7 0Q1 1 0 10Q-1 1-7 0Q-1-1 0-10" fill="white" stroke="#abdafa" stroke-width=".8"/>
+    <g id="dust" fill="white">
+      <circle r="3"/><circle cx="23" cy="-13" r="1.7"/><circle cx="58" cy="21" r="2"/>
+      <circle cx="110" cy="-28" r="3.5"/><circle cx="139" cy="3" r="2"/>
+      <use href="#glint" x="85" y="-6"/>
+      <use href="#glint" transform="translate(96 -16) scale(.5)"/>
+    </g>
+  </defs>
+  <use href="#drift"/>
+  <use href="#drift" transform="translate(860 175) scale(-1 1)"/>
+  <use href="#drift" transform="translate(2060 175) scale(-1 1)"/>
+  <use href="#drift" x="-685" y="367"/><use href="#drift" x="515" y="367"/>
+  <use href="#dust" x="52" y="51"/><use href="#dust" x="918" y="45"/>
+  <use href="#dust" transform="translate(741 144) scale(.67)"/>
+  <use href="#dust" x="92" y="327"/><use href="#dust" x="1032" y="224"/>
+  <use href="#dust" transform="translate(370 211) scale(.8)"/>
+  <use href="#dust" x="630" y="395"/><use href="#dust" x="988" y="487"/>
+  <use href="#dust" transform="translate(263 481) scale(.65)"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 156">
+  <path fill="#cdefff" d="M0 110L62 30L138 91L192 44L261 109L319 68L426 142H0Z"/>
+  <path fill="#9ad7f3" d="M0 125L36 93L52 104L125 13L201 96L249 35L345 123L380 112L432 143H0Z"/>
+  <path fill="#4a9cc7" d="M125 13L191 87L169 118L161 81L140 79L135 61L116 67ZM249 35L246 70L267 89L286 90L311 126L345 123Z"/>
+  <path fill="#fafcff" d="M125 13L80 69L108 55L117 70L136 50L159 64ZM249 35L208 87L236 69L246 77L253 59L281 65Z"/>
+  <path fill="#258db6" d="M0 61L35 70L92 119L142 84L194 116L211 102L241 123L292 115L325 151H0Z"/>
+  <path fill="#e1f7ff" d="M0 108Q66 90 130 118Q170 130 209 121T362 131L480 150H0Z"/>
+  <defs><path id="pine" fill="#12516c" d="M0 0L-10 24L-6 22L-15 41L-9 38L-20 58H20L9 38L15 41L6 22L10 24Z"/></defs>
+  <use href="#pine" transform="translate(12 38) scale(1.55)"/>
+  <use href="#pine" transform="translate(42 68) scale(1.04)"/>
+  <use href="#pine" transform="translate(62 99) scale(.58)"/>
+  <use href="#pine" transform="translate(154 87) scale(.83)"/>
+  <use href="#pine" transform="translate(136 98) scale(.6)"/>
+  <use href="#pine" transform="translate(321 98) scale(.65)"/>
+  <use href="#pine" transform="translate(335 110) scale(.42)"/>
+  <path fill="#fff" d="M0 123Q67 111 139 130T295 134Q347 125 480 151L0 156Z"/>
+</svg>
