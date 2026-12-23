@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffd21c">
+  <title>Подработка курьером на праздники</title>
+  <link rel="stylesheet" href="assets/income.css">
+  <link rel="stylesheet" href="assets/services.css">
+  <script defer src="assets/service-cities.js"></script>
+  <script defer src="assets/services.js"></script>
+  <script defer src="assets/courier-rates.js"></script>
+  <script defer src="assets/income.js"></script>
+  <style>
+    :root{--yellow:#ffd21c;--ink:#171717;--red:#ed3b24;--blue:#5bc2dd;--paper:#fff9e7;--line:#171717}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;background:var(--yellow) url("assets/snowfall-web.webp") 0 0/760px 620px repeat;color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+    a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 28px}.site-header{position:relative;background:var(--ink);color:#fff;z-index:1}.site-header .topbar{max-width:none}.topbar{min-height:84px;display:flex;align-items:center;justify-content:space-between;padding:15px 28px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;text-decoration:none}.brand-logo{display:block;flex:none;width:42px;height:42px;overflow:hidden;border-radius:50%;background:white}.brand-logo img{display:block;width:100%;height:100%;transform:scale(1.74)}.season{font-size:14px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;text-align:right}
+    .hero{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center;padding:46px 0 115px;min-height:520px;overflow:hidden}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}.eyebrow:before{content:'';width:9px;height:9px;border-radius:50%;background:var(--red)}h1{font-size:clamp(42px,6.4vw,76px);letter-spacing:-.055em;line-height:.98;margin:18px 0 20px;max-width:650px}h1 span{display:inline-block;background:var(--ink);color:var(--yellow);padding:0 .12em .08em;transform:rotate(-1deg)}.lead{font-size:19px;max-width:510px;margin:0 0 26px}.cta{display:inline-flex;text-decoration:none;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:17px 22px;border-radius:8px;font-size:16px;font-weight:800;box-shadow:0 5px 0 rgba(0,0,0,.2);transition:transform .15s,box-shadow .15s}.cta:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(0,0,0,.2)}.cta b{font-size:21px}.fine{font-size:12px;opacity:.72;margin-top:14px}
+    section{padding:64px 0}
+    .benefits{position:relative;isolation:isolate;scroll-margin-top:64px;padding:0;background:var(--ice);--ice:linear-gradient(90deg,transparent 25%,#89d6eccc 65%,transparent),var(--blue) url("assets/rime-web.webp") 0 0/680px 540px repeat fixed}
+    .benefits[data-look=scarf]::after{background:var(--ice)}
+    .benefits:before{content:"";position:absolute;top:-35px;width:100%;height:68px;background:url("assets/snowdrifts.svg") center/100% 100% no-repeat;z-index:-1;mask-image:linear-gradient(black 80%,transparent)}
+    .ribbon{
+      position:relative;width:min(800px,98%);margin:0 auto;height:clamp(72px,10.5vw,86px);
+      transform:translateY(-50%);color:white;text-align:center
+    }
+    .ribbon svg{display:block;position:absolute;inset:-20px 0 auto;width:100%;height:auto;filter:drop-shadow(0 5px 3px #18364630)}
+    .ribbon text{font:bold 39px Arial,Helvetica,sans-serif;letter-spacing:-1px;fill:white;text-shadow:0 2px 1px #930b09}
+    .ribbon span{display:none}
+    @media(max-width:800px){.ribbon svg{top:-2.45vw}}
+    @media(max-width:480px){
+      .ribbon{height:80px;display:grid;place-items:center}
+      .ribbon svg{top:-13px;height:118px}
+      .ribbon text{display:none}
+      .ribbon #flake{transform:scaleX(1.75)}
+      .ribbon span{position:relative;top:-8px;display:block;width:67%;font-size:clamp(19px,5.6vw,23px);line-height:1.13;text-wrap:balance;text-shadow:0 1px 1px #920a08}
+      .benefits:before{top:-22px;height:44px}
+    }
+    .benefits-body{padding-block:20px 85px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+    .benefit{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:16px;background:var(--paper);border:2px solid;border-radius:18px;padding:26px;box-shadow:5px 5px 0 var(--ink)}
+    .benefit svg{width:54px;height:54px;padding:11px;background:var(--yellow);border-radius:50%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    .benefit h3{margin:0 0 7px;font-size:clamp(22px,2.1vw,27px);letter-spacing:-.035em;line-height:1.15}
+    .benefit p{margin:0;text-wrap:pretty}
+    @media(max-width:760px){.benefit{padding:20px 16px;gap:12px}.benefit svg{width:40px;height:40px;padding:8px}}
+    .start ol{list-style:none;padding:0;margin:0;counter-reset:step}
+    .start li{position:relative;padding-left:54px;counter-increment:step}
+    .start li:not(:last-child){padding-bottom:24px}
+    .start li:not(:last-child):after{content:"";position:absolute;top:42px;bottom:5px;left:18px;border-left:2px dashed #c7c4b8}
+    .start li:before{content:counter(step);position:absolute;left:0;top:0;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font-weight:800;background:var(--ink);color:var(--yellow)}
+    .start{background:white;position:relative;padding:42px 0 56px}
+    .start:before{content:"";position:absolute;bottom:calc(100% - 1px);left:0;width:100%;height:clamp(30px,5vw,52px);background:url("assets/snowdrifts.svg") center/100% 100% no-repeat;pointer-events:none}
+    .start-grid{display:grid;grid-template-columns:1.52fr 1fr;column-gap:clamp(28px,5vw,68px);align-items:start}
+    .start h2{grid-column:1/-1;font-size:clamp(32px,4.4vw,52px);letter-spacing:-.045em;line-height:1.02;margin:0 0 32px}
+    .start h3{margin:0;padding-top:5px;font-size:clamp(20px,2vw,24px);letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+    .start p{margin:7px 0 0;line-height:1.45;text-wrap:pretty}
+    .start-help{grid-column:1/-1;margin-top:clamp(28px,4vw,48px);text-align:center;color:#0b3047}
+    .start-help p{font-size:clamp(16px,1.6vw,19px);text-wrap:balance}
+    .start-help a{color:#006497;font-weight:700;white-space:nowrap;text-underline-offset:3px}
+    .start-kit{--inset:24px;min-width:0;padding:var(--inset);overflow:hidden;background:var(--paper);border:2px solid;border-radius:20px;box-shadow:5px 5px 0 var(--ink)}
+    .start-kit img{display:block;width:calc(100% + 2 * var(--inset));height:auto;margin:calc(-1 * var(--inset)) calc(-1 * var(--inset)) 15px;border-bottom:2px solid var(--ink)}
+    .start-kit details{border-top:1px solid #d5cfbc;margin-top:18px;padding-top:15px}
+    .start-kit summary{cursor:pointer;font-weight:700;line-height:1.3}
+    .start-kit summary::marker{color:var(--red)}
+    .start-kit .cta{display:flex;justify-content:center;text-align:center;line-height:1.25;margin-top:24px;padding:16px 12px}
+    @media(max-width:760px){
+      .start .start-grid{row-gap:24px}
+      .start h2{margin-bottom:0}
+      .start li{padding-left:44px}
+      .start li:before{width:32px;height:32px}
+      .start li:not(:last-child):after{top:37px;left:15px}
+      .start-kit{--inset:18px}
+    }
+    footer{padding:24px 0;font-size:12px;background:var(--ink);color:#eee}.footer-in{display:flex;justify-content:space-between;gap:20px}.footer-in a{color:var(--yellow)}
+    @media(max-width:760px){.wrap{padding:0 20px}.topbar{min-height:72px;padding:13px 14px}.brand{gap:8px;font-size:15px}.brand-logo{width:36px;height:36px}.season{font-size:11px;max-width:138px}.hero{grid-template-columns:1fr;gap:30px;padding:28px 0 52px}.benefits-body,.start-grid{grid-template-columns:1fr;gap:30px}.benefits-body{padding-block:12px 64px}.start{padding:36px 0}.footer-in{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    .pro-logo{margin-left:-5px;background:#ffca06}
+    .pro-logo img{transform:scale(1.31)}
+    @media(max-width:760px){.pro-logo{margin-left:-3px}}
+    @media(max-width:365px){.site-header .topbar{flex-wrap:wrap;justify-content:center;gap:6px}.topbar .season{max-width:none;text-align:center}}
+    .season-date:not([hidden]){display:block;margin-top:3px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:normal;color:#eee;line-height:1.3}
+    @media(max-width:760px){.season-date:not([hidden]){font-size:11px}}
+    .site-header{padding-bottom:32px}
+    .garland{position:absolute;inset:100% 0 auto;transform:translateY(-50%);height:116px;overflow:hidden;pointer-events:none}
+    .fir{position:absolute;inset:0;display:flex;align-items:center;filter:drop-shadow(0 4px 3px #31200052)}
+    .fir img{filter:url(#needles);flex:none;width:740px;height:254px}
+    .fir img:nth-child(even){transform:scaleX(-1)}
+    .ball,.spark{position:absolute;transform:translate(-50%,-50%)}
+    .ball{width:42px;aspect-ratio:1;border-radius:50%;background:#ffe000 url(assets/eda.png) center/108% no-repeat;box-shadow:2px 5px 7px #081800a6}
+    .ball.blue{background:#00abf7 url(assets/lavka.png) center 55%/100% auto no-repeat}
+    .ball:before{content:'';position:absolute;left:36%;bottom:98%;width:28%;height:15%;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#855211,#ffed9c,#aa731d,#ffde77,#724819)}
+    .ball:after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 27% 18%,#fff 0%,#ffffff66 7%,transparent 23%),radial-gradient(circle at 41% 35%,transparent 40%,#32150055 72%,#ffffff99 80%);box-shadow:inset 1px 1px 2px #fff9}
+    .spark{width:48px;height:48px;background:radial-gradient(circle,#fff 4%,#fff599 7%,#ffb300ae 15%,#ff990043 37%,transparent 70%)}
+    .spark:before,.spark:after{content:'';position:absolute;inset:19%;background:#fffad0;clip-path:polygon(50% 0,55% 45%,100% 50%,55% 55%,50% 100%,45% 55%,0 50%,45% 45%)}
+    .spark:after{transform:rotate(45deg) scale(.6)}
+    .hero{padding-top:76px;overflow:visible}
+    @media(max-width:760px){
+      .site-header{padding-bottom:24px}.garland{height:92px}.fir img{width:560px;height:196px}
+      .ball{width:33px}.spark{width:36px;height:36px}.hero{padding:58px 20px 98px;grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(32px,10.6vw,48px)}.hero .lead{font-size:17px}
+    }
+    .spark{opacity:.71;transform-origin:0 0}
+    .garland.lit .spark{animation:glow var(--period) ease-in-out var(--delay) infinite}
+    @keyframes glow{0%,100%{opacity:1;scale:1.2}50%{opacity:.16;scale:.58}}
+    @media(prefers-reduced-motion:reduce){.garland.lit .spark{animation-name:fade-light}}
+    @keyframes fade-light{0%,100%{opacity:1}50%{opacity:.16}}
+    .lights-toggle{position:absolute;right:12px;top:calc(100% + 28px);border:1px solid #fff6;background:#171717;color:white;border-radius:20px;padding:4px 10px;font:600 12px Arial;cursor:pointer}
+    .lights-toggle:before{content:'✦';color:#ffdc54;margin-right:5px}
+    .lights-toggle[aria-pressed=false]:before{color:#aaa}
+    @media(max-width:760px){.lights-toggle{top:calc(100% + 35px)}}
+    .carousel{position:relative;justify-self:center;width:min(100%,365px);aspect-ratio:1;container-type:inline-size;overflow:hidden;border:3px solid var(--ink);border-radius:26px;background:var(--paper);box-shadow:8px 8px 0 var(--blue);touch-action:pan-y pinch-zoom}
+    .slides{position:absolute;inset:0 0 10%;user-select:none;isolation:isolate}
+    .slide{position:absolute;inset:0;display:grid;grid-template-rows:49cqw 1fr;background:var(--paper);visibility:hidden}
+    .slide[aria-hidden=false]{visibility:visible}
+    .picture{background:#91cfff url(assets/carousel-winter-web.webp) center top / 100% 303% no-repeat;border-bottom:2px solid}
+    .slide:nth-child(2) .picture{background-position:center;background-color:#ffde7d}
+    .slide:nth-child(3) .picture{background-position:center bottom;background-color:#ffb598}
+    .slide .payout-picture{background:#91cfff url(assets/payout-card-web.webp) center/100% 100% no-repeat}
+    .carousel .slide-open{width:auto;height:auto;margin:1.5cqw auto 0;padding:2cqw 4cqw;border-radius:20px;background:var(--yellow);font:bold max(12px,4.1cqw) Arial}
+    .carousel .slide-open:hover{background:#ffbf00}
+    .slide-dialog{padding:0;width:min(620px,94vw);max-height:88dvh;border:2px solid;border-radius:22px;color:var(--ink);background:var(--paper);overscroll-behavior:contain}
+    .slide-dialog::backdrop{background:#101724a8}
+    html:has(.slide-dialog[open]){overflow:hidden}
+    .slide-dialog form{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 5%;background:var(--yellow);border-bottom:2px solid}
+    .slide-dialog button{border:0;border-radius:50%;background:var(--ink);color:white;cursor:pointer;font:26px/38px Arial;width:38px;flex:none;padding:0}
+    .slide-dialog h2{margin:0;font-size:clamp(20px,4vw,27px);line-height:1.1;letter-spacing:-.04em}
+    #teen-cities ul{columns:2;column-gap:24px;padding:0 6% 6%;margin:16px 0 0;list-style:none}
+    #teen-cities li{break-inside:avoid;padding:6px 0;line-height:1.35}
+    @media(max-width:550px){#teen-cities ul{columns:1}}
+    .slide:first-child .slide-copy{padding-top:1cqw}
+    .slide:first-child p{font-size:4.15cqw}
+    #payouts div{padding:0 5% 22px}
+    #payouts h3{margin:20px 0 6px;line-height:1.18}
+    #payouts p{margin:10px 0}
+    #payouts ul{padding-left:20px;margin:6px 0}
+    #payouts li+li{margin-top:10px}
+    .slide-copy{align-self:center;text-align:center;padding:3cqw 4cqw 0}
+    .slide h2{margin:0 0 1.6cqw;font-size:7.2cqw;letter-spacing:-.04em;line-height:1.04}
+    .slide p{margin:0;font-size:max(13px,4.4cqw);line-height:1.24;text-wrap:pretty}
+    .slide small{display:block;font-size:max(12px,3.8cqw);margin-top:1.4cqw;line-height:1.2;color:#514937}
+    .controls{display:contents}
+    .carousel button{background:none;border:0;padding:0;display:grid;place-items:center;cursor:pointer;color:inherit;width:12cqw;height:12cqw;border-radius:50%}
+    .carousel button:focus-visible{outline:3px solid #0056a6;outline-offset:1px}
+    .carousel .arrow{position:absolute;top:49%;transform:translateY(-50%);background:var(--ink);color:white}
+    .prev{left:2cqw}.next{right:2cqw}
+    .carousel .arrow:hover{background:var(--yellow);color:var(--ink)}
+    .controls svg{width:53%;height:53%;fill:currentColor}
+    .dots{display:flex;position:absolute;bottom:0;left:50%;transform:translateX(-50%)}
+    .dots button{width:10cqw;height:10cqw}
+    .dots button:after{content:'';width:2.6cqw;height:2.6cqw;background:#918a78;border-radius:10px;transition:width .3s ease}
+    .dots [aria-current=true]:after{background:var(--ink);width:6cqw;border-radius:10px}
+    @media(max-width:760px){.carousel{width:min(calc(100% - 24px),310px)}}
+    @container(max-width:300px){.slide{grid-template-rows:45cqw 1fr}.carousel .arrow{top:45%}.slide p{font-size:4.55cqw}}
+    </style>
+    <link rel="stylesheet" href="assets/sections.css">
+  </head>
+<body>
+  <header class="site-header"><div class="wrap topbar"><a class="brand" href="#top" aria-label="На главную"><span class="brand-logo"><img src="assets/yandex-logo.png" alt="Логотип Яндекса"></span><span class="brand-logo pro-logo"><img src="assets/yandex-pro.webp" alt="Яндекс Про"></span>Подработка на праздники</a><span class="season">Зимний сезон · набор курьеров<small class="season-date" hidden>Актуально на <time></time></small></span></div><div class="garland" aria-hidden="true">
+      <svg width="0" height="0"><filter id="needles" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".72 0 0 0 0  0 .89 0 0 0  0 .11 .94 0 0  0 0 -1.6 1.38 0"/>
+      </filter></svg>
+      <div class="fir"></div><div class="decor"></div>
+    </div><button class="lights-toggle" type="button" aria-label="Мерцание огоньков">Огоньки</button></header>
+  <main id="top">
+    <div class="wrap hero">
+      <div><div class="eyebrow">Курьерская доставка · Новый год</div><h1>Праздники —<br>время <span>заработать</span></h1><p class="lead">Доставляйте готовую еду и продукты с Яндекс Едой и Яндекс Лавкой. Выбирайте удобные часы на каникулах и после праздников.</p><a class="cta" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=aa4f6fb0945d4304bf394c160d3a0004&amp;utm_content=blank" target="_blank" rel="noopener noreferrer">Начать сотрудничество с Яндексом <b>↗</b></a><p class="fine">Нажмите, чтобы перейти к оформлению и узнать доступные варианты.</p><nav class="income-links" aria-label="Разделы сайта"><a href="#services">Сервисы ↓</a><a href="#calculator">Рассчитать доход ↓</a><a href="#bonus">Бонусы и скидки ↓</a><a href="#start">Как начать ↓</a></nav></div>
+      <div class="carousel" role="region" aria-label="О подработке курьером" aria-roledescription="Карусель">
+        <div class="slides" aria-live="off">
+          <article class="slide" aria-label="1 из 4" aria-hidden="false">
+            <div class="picture" aria-hidden="true"></div>
+            <div class="slide-copy">
+              <h2>Начните с 16 лет</h2>
+              <p>До 18 лет нужно согласие родителей.</p>
+              <small>Подойдёт школьникам и студентам.</small>
+              <button type="button" class="slide-open" aria-haspopup="dialog" aria-controls="teen-cities">Список городов (23)</button>
+            </div>
+          </article>
+          <article class="slide" aria-label="2 из 4" aria-hidden="true">
+            <div class="picture" aria-hidden="true"></div>
+            <div class="slide-copy">
+              <h2>Доставляйте с Яндексом</h2>
+              <p>Яндекс Еда работает более чем в 400 городах. Не менее 150 тысяч курьеров в России уже получают высокий доход вместе с Яндексом.</p>
+            </div>
+          </article>
+          <article class="slide" aria-label="3 из 4" aria-hidden="true">
+            <div class="picture" aria-hidden="true"></div>
+            <div class="slide-copy">
+              <h2>Составьте свой график</h2>
+              <p>Свободный график — выбирайте удобные часы в приложении. Выходите на пару часов после учёбы или на выходных.</p>
+            </div>
+          </article>
+          <article class="slide" aria-label="4 из 4" aria-hidden="true">
+            <div class="picture payout-picture" aria-hidden="true"></div>
+            <div class="slide-copy">
+              <h2>Быстрые выплаты</h2>
+              <p>На карту Яндекс Про оплата доставки и чаевые приходят после каждого заказа.</p>
+              <button type="button" class="slide-open" aria-haspopup="dialog" aria-controls="payouts">Сроки и условия выплат</button>
+            </div>
+          </article>
+        </div>
+        <div class="controls">
+          <button type="button" class="arrow prev" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 3 12l8 8 2-2-4.5-4.5H21v-3H8.5L13 6Z"/></svg></button>
+          <div class="dots">
+            <button type="button" aria-label="Слайд 1. Возраст" aria-current="true"></button>
+            <button type="button" aria-label="Слайд 2. Города и курьеры"></button>
+            <button type="button" aria-label="Слайд 3. График"></button>
+            <button type="button" aria-label="Слайд 4. Быстрые выплаты"></button>
+          </div>
+          <button type="button" class="arrow next" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4l8 8-8 8-2-2 4.5-4.5H3v-3h12.5L11 6Z"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <dialog class="slide-dialog" id="teen-cities" aria-labelledby="teen-title">
+      <form method="dialog">
+        <h2 id="teen-title">Яндекс Еда с 16 лет</h2>
+        <button aria-label="Закрыть" autofocus>×</button>
+      </form>
+      <ul>
+        <li>Белгород</li>
+        <li>Брянск</li>
+        <li>Владивосток</li>
+        <li>Владикавказ</li>
+        <li>Воронеж</li>
+        <li>Екатеринбург</li>
+        <li>Ижевск</li>
+        <li>Иркутск</li>
+        <li>Казань</li>
+        <li>Кемерово</li>
+        <li>Комсомольск-на-Амуре</li>
+        <li>Курск</li>
+        <li>Мурманск</li>
+        <li>Набережные Челны</li>
+        <li>Нижнекамск</li>
+        <li>Новосибирск</li>
+        <li>Пермь</li>
+        <li>Ростов-на-Дону</li>
+        <li>Самара</li>
+        <li>Санкт-Петербург</li>
+        <li>Тольятти</li>
+        <li>Тюмень</li>
+        <li>Хабаровск</li>
+      </ul>
+    </dialog>
+    <dialog class="slide-dialog" id="payouts" aria-labelledby="payout-title">
+      <form method="dialog">
+        <h2 id="payout-title">Когда придут деньги</h2>
+        <button aria-label="Закрыть" autofocus>×</button>
+      </form>
+      <div>
+        <p>Этот график действует для самозанятых курьеров-партнёров Яндекс Еды, которые являются резидентами РФ. При другой форме сотрудничества сроки могут отличаться.</p>
+        <h3>На карту Яндекс Про</h3>
+        <ul>
+          <li><strong>После каждого заказа</strong> поступают оплата доставки и чаевые. В приложении «Мой налог» на каждое поступление формируется отдельный чек «Платные доставки» или «Чаевые».</li>
+          <li><strong>После слота</strong> приходят деньги за часы по тарифу и бонусы с учётом корректировок. Выплат может быть несколько. На каждую в «Моём налоге» появится чек «Услуги по продвижению сервиса».</li>
+        </ul>
+        <h3>На карты других банков</h3>
+        <p>Деньги обычно поступают <strong>на следующий день</strong>. Если заказ выполнен после полуночи по московскому времени или возникли технические задержки, выплата может прийти через день.</p>
+        <ul>
+          <li>Оплата всех доставок и чаевые за день приходят одним переводом. В «Моём налоге» на каждую платную доставку и каждые чаевые формируются отдельные чеки «Платные доставки» и «Чаевые».</li>
+          <li>Оплата часов по тарифу и бонусы с учётом корректировок приходят отдельным переводом. На следующий день в «Моём налоге» появится общий чек «Услуги по продвижению сервиса». Если баланс отрицательный, сумму долга вычтут из следующего начисления, а общий чек в этот день не сформируется.</li>
+        </ul>
+        <h3>Выплаты в выходные</h3>
+        <p>Альфа-Банк, СберБанк, Т-Банк, ВТБ и Точка Банк проводят выплаты каждый день, включая выходные. Остальные банки — только по будням. Деньги за пятницу, субботу и воскресенье поступят одним платежом в понедельник.</p>
+        <h3>Как учитывается налог</h3>
+        <p>При автоматическом удержании налога на карту поступает сумма уже за вычетом налога.</p>
+        <a href="https://pro.yandex.ru/ru-ru/ekaterinburg/knowledge-base/courier/dohod/vyplaty-otchety" target="_blank" rel="noopener noreferrer">Выплаты и отчёты в Яндекс Про ↗</a>
+      </div>
+    </dialog>
+    <section id="services" aria-labelledby="services-title">
+      <div class="chapter-edge">
+        <svg class="route-road" aria-hidden="true" viewBox="0 0 1440 108" preserveAspectRatio="none" fill="none">
+          <defs>
+            <path id="road-curve" vector-effect="non-scaling-stroke" d="M-50 47C153 47 253 97 473 68S811 21 1043 45S1252 88 1490 54"/>
+          </defs>
+          <use href="#road-curve" stroke="#293041" stroke-opacity=".22" stroke-width="31" y="4"/>
+          <use href="#road-curve" stroke="#aab9cf" stroke-width="31" y="2"/>
+          <use href="#road-curve" stroke="#fff" stroke-width="30"/>
+          <use href="#road-curve" stroke="#191d26" stroke-width="25"/>
+          <use href="#road-curve" stroke="#343945" stroke-width="22" y="-1"/>
+          <use href="#road-curve" stroke="#444955" stroke-width="17" y="-2"/>
+          <use class="route-lane" href="#road-curve" stroke="#ffd21c" stroke-width="3" stroke-linecap="round" stroke-dasharray="17 15"/>
+        </svg>
+        <button type="button" class="route-courier" aria-label="Приостановить движение курьера" title="Приостановить движение курьера">
+        <img class="rolling-wheel rear-wheel" src="assets/ebike-wheel.svg" alt="">
+        <img class="rolling-wheel front-wheel" src="assets/ebike-wheel.svg" alt="">
+        <svg viewBox="0 0 1254 1254" aria-hidden="true">
+          <defs>
+            <!-- Keep the mudguards, suspension and forks in front of the rotating wheels. -->
+            <clipPath id="courier-frame">
+              <path d="M0 0H1254V855H1090L1128 880L1200 918V939L1020 918
+                L1099 1072Q1111 1115 1066 1113L1044 1101L963 943
+                Q908 984 893 1049L858 1056L812 1150H414L397 1102
+                L223 1116Q184 1112 205 1068L276 925Q182 905 134 982
+                Q119 1003 91 995L44 1064L0 1064Z"/>
+            </clipPath>
+          </defs>
+          <g class="courier-uniforms" clip-path="url(#courier-frame)">
+            <image data-courier="food" href="assets/courier-ebike-web.webp" width="1254" height="1254"/>
+            <image data-courier="lavka" href="assets/courier-ebike-lavka-web.webp" width="1254" height="1254" opacity="0"/>
+          </g>
+        </svg>
+        </button>
+      </div>
+      <div class="wrap">
+        <h2 id="services-title">Выберите свой сервис</h2>
+        <p class="services-intro">Сравните заказы, маршруты и способы доставки. В каждой карточке можно найти свой город.</p>
+        <div class="service-grid">
+          <article class="service-card" data-service="food" aria-labelledby="food-name">
+            <div class="service-info">
+              <div class="service-art" aria-hidden="true"></div>
+              <h3 id="food-name"><a href="https://eda.yandex.ru/" target="_blank" rel="noopener noreferrer">Яндекс Еда</a></h3>
+              <p>Доставляйте блюда из кафе и ресторанов, покупки из магазинов и заказы из аптек.</p>
+              <p class="service-transport"><strong>Как доставлять</strong>Пешком, на велосипеде, самокате или автомобиле.</p>
+              <p class="service-plus"><span>Плюс</span>Можно выбрать удобные часы доставки и заранее оценить доход за слот.</p>
+              <p class="service-minus"><span>Минус</span>Если блюдо ещё готовят, придётся подождать в ресторане.</p>
+            </div>
+            <details>
+              <summary>Города и районы</summary>
+              <a href="https://eda.yandex.ru/partner/rabota/courier_city" target="_blank" rel="noopener noreferrer">Каталог Яндекс Еды ↗</a>
+            </details>
+          </article>
+          <article class="service-card" data-service="lavka" aria-labelledby="lavka-name">
+            <div class="service-info">
+              <div class="service-art" aria-hidden="true"></div>
+              <h3 id="lavka-name"><a href="https://lavka.yandex.ru/about/stat_kuryerom" target="_blank" rel="noopener noreferrer">Яндекс Лавка</a></h3>
+              <p>Сотрудники даркстора собирают продукты и товары для дома. Вы забираете готовые пакеты со склада и везёте их клиентам.</p>
+              <p class="service-transport"><strong>Как доставлять</strong>На велосипеде, электровелосипеде или автомобиле.</p>
+              <p class="service-plus"><span>Плюс</span>Короткие маршруты по району. На складе можно отдохнуть и зарядить телефон.</p>
+              <p class="service-minus"><span>Минус</span>В Екатеринбурге слот длится от 4 часов. Выйти на час или два не получится.</p>
+            </div>
+            <details>
+              <summary>Города и районы</summary>
+              <a href="https://lavka.yandex.ru/about/stat_kuryerom" target="_blank" rel="noopener noreferrer">Каталог Яндекс Лавки ↗</a>
+            </details>
+          </article>
+        </div>
+        <div class="service-apply">
+          <p>В общей анкете выберите город и проверьте, какие сервисы и способы доставки доступны сейчас.</p>
+          <a class="cta" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=aa4f6fb0945d4304bf394c160d3a0004&amp;utm_content=blank" target="_blank" rel="noopener noreferrer">Начать сотрудничество с Яндексом <b>↗</b></a>
+        </div>
+      </div>
+    </section>
+    <section class="benefits" id="benefits" aria-labelledby="benefits-title">
+      <template id="scarf-template">
+        <svg class="scarf-heading" viewBox="0 0 560 112" aria-hidden="true">
+          <defs>
+            <linearGradient id="scarf-red" x2="0" y2="1">
+              <stop stop-color="#fc6049"/><stop offset=".18" stop-color="#e72f29"/>
+              <stop offset=".76" stop-color="#b9141b"/><stop offset="1" stop-color="#960c15"/>
+            </linearGradient>
+            <path id="scarf-face" d="M20 18 Q280 -14 540 18 Q558 20 558 36 V90 Q558 108 540 106 Q280 74 20 106 Q2 108 2 90 V36 Q2 20 20 18Z"/>
+            <path id="scarf-baseline" d="M15 76 Q280 43 545 76"/>
+          </defs>
+          <use href="#scarf-face" y="4" fill="#77132b"/>
+          <use href="#scarf-face" fill="url(#scarf-red)"/>
+          <path d="M6 37 Q6 24 21 22 Q280 -10 539 22 Q554 24 554 37" fill="none" stroke="#ff9170" stroke-width="2"/>
+          <text text-anchor="middle"><textPath href="#scarf-baseline" startOffset="50%"></textPath></text>
+        </svg>
+      </template>
+      <h2 class="ribbon" id="benefits-title" aria-label="Плюсы работы курьером">
+        <svg viewBox="0 0 800 136" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="silk" x2="0" y2="1">
+              <stop stop-color="#ff6846"/><stop offset=".24" stop-color="#f33521"/>
+              <stop offset=".7" stop-color="#cf160f"/><stop offset="1" stop-color="#ac0e0c"/>
+            </linearGradient>
+            <linearGradient id="ribbon-light">
+              <stop stop-color="#860500" stop-opacity=".24"/><stop offset=".12" stop-color="#ffb571" stop-opacity=".2"/>
+              <stop offset=".25" stop-color="#ffad70" stop-opacity="0"/><stop offset=".75" stop-color="#ffad70" stop-opacity="0"/>
+              <stop offset=".88" stop-color="#ffb571" stop-opacity=".2"/><stop offset="1" stop-color="#860500" stop-opacity=".24"/>
+            </linearGradient>
+            <linearGradient id="fold">
+              <stop stop-color="#f43822"/><stop offset=".46" stop-color="#cf1b11"/><stop offset="1" stop-color="#9f0c09"/>
+            </linearGradient>
+            <g id="tail">
+              <path fill="url(#fold)" d="M2 57 Q57 44 117 43 L117 131 Q54 133 2 135 L30 93Z"/>
+              <path fill="#8f0d0a" d="M57 115 Q84 121 117 131 L117 95Z"/>
+            </g>
+            <path id="face" d="M63 27 Q400 -17 737 27 Q747 28 747 38 V106 Q747 115 737 114 Q400 70 63 114 Q53 115 53 106 V38 Q53 28 63 27Z"/>
+            <path id="title-arc" d="M54 85 Q400 39 746 85"/>
+            <g id="flake" stroke="white" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path id="crystal" d="M0 -12V12 M-4 -9L0 -5L4 -9 M-4 9L0 5L4 9"/>
+              <use href="#crystal" transform="rotate(60)"/><use href="#crystal" transform="rotate(120)"/>
+            </g>
+          </defs>
+          <use href="#tail"/><use href="#tail" transform="translate(800 0) scale(-1 1)"/>
+          <use href="#face" y="5" fill="#970d09"/>
+          <use href="#face" fill="url(#silk)" stroke="#b3130f" stroke-width="1.5"/>
+          <use href="#face" fill="url(#ribbon-light)"/>
+          <path d="M57 36 Q58 31 65 30 Q400 -13 735 30 Q742 31 743 36" stroke="#ffab82" stroke-width="2" fill="none"/>
+          <path d="M66 34 Q400 -9 734 34 Q740 35 740 41 V101 Q740 108 734 107 Q400 64 66 107 Q60 108 60 101 V41 Q60 35 66 34Z" fill="none" stroke="#ffcf8e" stroke-width="1.3"/>
+          <use href="#flake" x="106" y="65"/><use href="#flake" x="694" y="65"/>
+          <text text-anchor="middle"><textPath href="#title-arc" startOffset="50%">Плюсы работы курьером</textPath></text>
+        </svg>
+        <span>Плюсы работы курьером</span>
+      </h2>
+      <div class="wrap benefits-body">
+        <article class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>
+          <div><h3>Гибкий график</h3>
+          <p>Бронируйте удобные часы на несколько дней вперёд. Можно выйти на пару часов после учёбы или выделить на доставки весь выходной.</p></div>
+        </article>
+        <article class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 19h2M8 11l3 3 5-6"/></svg>
+          <div><h3>Старт без опыта</h3>
+          <p>Для первых доставок не нужны специальная подготовка и долгие собеседования. Иногда от регистрации до первого заказа проходит всего пара часов.</p></div>
+        </article>
+        <article class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 16v-3m5 3V9m5 7V6"/></svg>
+          <div><h3>Доход можно планировать</h3>
+          <p>В приложении видны выплаты за заказы и чаевые. Так проще прикинуть, сколько доставок нужно выполнить, чтобы накопить нужную сумму.</p></div>
+        </article>
+        <article class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><h3>Движение на свежем воздухе</h3>
+          <p>Пешком или на велосипеде вы много двигаетесь и заодно изучаете город. С каждым заказом можно открывать для себя новые улицы и районы.</p></div>
+        </article>
+        <article class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="16" rx="3"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 11h18M10 15h4"/></svg>
+          <div><h3>Экипировка для доставок</h3>
+          <p>У сервиса можно получить термосумку и заменить её, когда она износится. А если выполнить условия акции, можно арендовать велосипед со скидкой.</p></div>
+        </article>
+        <article class="benefit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="8" width="20" height="5" rx="1"/><path d="M4 13v8h16v-8M12 8v13M12 8C5 8 4 6 5 4s5-3 7 4Zm0 0c7 0 8-2 7-4s-5-3-7 4Z"/></svg>
+          <div><h3>Чаевые и бонусы</h3>
+          <p>Клиенты могут оставить чаевые в приложении или наличными. В часы пик и за выполнение целей по числу заказов сервис может доплачивать.</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="calculator" aria-labelledby="calc-title">
+      <div class="wrap">
+        <h2 id="calc-title">Рассчитайте доход курьера</h2>
+        <p class="calc-intro">Стабильный формат помогает планировать доход, а динамичный даёт больше гибкости.</p>
+        <form class="estimate" autocomplete="off">
+          <div class="settings">
+            <fieldset class="switches">
+              <legend>Формат дохода</legend>
+              <label><input type="radio" name="mode" value="stable"><span>Стабильный</span></label>
+              <label><input type="radio" name="mode" value="dynamic" checked><span>Динамичный</span></label>
+            </fieldset>
+            <p id="mode-note"></p>
+            <div class="route-options">
+              <div class="city-picker">
+                <label for="city">Город</label>
+                <input id="city" type="text" role="combobox" aria-controls="cities" aria-autocomplete="list" aria-expanded="false" placeholder="Екатеринбург" spellcheck="false">
+                <ul id="cities" role="listbox" aria-label="Города" hidden></ul>
+              </div>
+              <fieldset class="switches">
+                <legend>Способ доставки</legend>
+                <label><input type="radio" name="transport" value="auto" checked><span>Авто</span></label>
+                <label><input type="radio" name="transport" value="velo"><span>Вело</span></label>
+                <label><input type="radio" name="transport" value="walk"><span>Пешком</span></label>
+              </fieldset>
+            </div>
+            <div class="scale">
+              <label for="hours">Часов на слотах в неделю</label>
+              <output for="hours">60</output>
+              <input id="hours" type="range" min="1" max="84" value="60">
+            </div>
+            <div class="scale">
+              <label for="friends">Приглашено друзей</label>
+              <output for="friends">0</output>
+              <input id="friends" type="range" min="0" max="8" value="0">
+            </div>
+            <div id="options-dynamic" class="adjustments">
+              <label><input type="checkbox" name="demand"><span>Выхожу в часы повышенного спроса<small>Коэффициенты увеличивают доход</small></span></label>
+              <label><input type="checkbox" name="districts"><span>Выбираю районы, где больше заказов<small>Чем больше заказов, тем выше доход</small></span></label>
+              <label><input type="checkbox" name="goals"><span>Выполняю персональные цели<small>Получаю бонусы за достижение целей</small></span></label>
+            </div>
+            <div id="options-stable" class="adjustments" hidden>
+              <label><input type="checkbox" name="speed"><span>Доставляю больше 2,5 заказа в час<small>+5% ко всей сумме</small></span></label>
+              <label><input type="checkbox" name="tenure"><span>Работаю в этом формате от 3 месяцев (12 недель)<small>+5% ко всей сумме</small></span></label>
+              <label><input type="checkbox" name="season"><span>Сезон повышенного спроса<small>Сезонная надбавка к доходу</small></span></label>
+            </div>
+          </div>
+          <div class="estimate-result">
+            <h3 id="result-title">Примерный доход в месяц</h3>
+            <output id="total" aria-labelledby="result-title"></output>
+            <p id="rate-note"></p>
+            <dl id="breakdown"></dl>
+            <a class="cta" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=aa4f6fb0945d4304bf394c160d3a0004&amp;utm_content=blank" target="_blank" rel="noopener noreferrer">Начать сотрудничество с Яндексом <b>↗</b></a>
+            <small>Расчёт за 4 недели по данным <a href="https://eda.yandex.ru/partner/rabota/ekaterinburg#calculator" target="_blank" rel="noopener noreferrer">Яндекс Еды</a>. Фактический доход зависит от выполненных заказов и условий сотрудничества.</small>
+          </div>
+        </form>
+        <noscript>Для расчёта дохода включите JavaScript в браузере.</noscript>
+      </div>
+    </section>
+    <section id="bonus" aria-labelledby="offers-title">
+      <div class="wrap">
+        <h2 id="offers-title">Открывайте бонусы и скидки</h2>
+        <div class="offers">
+          <article style="--tint:#ffecb8">
+            <img src="assets/perk-eda.jpg" alt="" decoding="async" fetchpriority="low">
+            <h3>Промокоды на 300 ₽ в Еде</h3>
+            <p>Доступны курьерам с уровнем «Платина» в программе лояльности, которые регулярно доставляют больше 5 заказов в день.</p>
+          </article>
+          <article style="--tint:#ffdcc7">
+            <img src="assets/perk-lunch.jpg" alt="" decoding="async" fetchpriority="low">
+            <h3>Комбо-обеды за 95 ₽</h3>
+            <p>В обед из Яндекс Лавки входят горячее, салат и хлеб. Предложение действует при самовывозе.</p>
+          </article>
+          <article style="--tint:#d3f4ff">
+            <img src="assets/perk-lavka.jpg" alt="" decoding="async" fetchpriority="low">
+            <h3>Скидка 10% в Яндекс Лавке</h3>
+            <p>Скидка распространяется на большинство товаров. Заказывать с самовывозом можно каждый день.</p>
+          </article>
+          <article style="--tint:#ffecb8">
+            <img src="assets/perk-bike.jpg" alt="" decoding="async" fetchpriority="low">
+            <h3>Яндекс Байк за 1 ₽ в неделю</h3>
+            <p>Доставьте 70 заказов за 7 дней. Акция действует до 31.12.2026.</p>
+            <a href="https://вело.рф/promo" target="_blank" rel="noopener noreferrer">Условия акции ↗</a>
+          </article>
+          <article style="--tint:#feedff">
+            <img src="assets/perk-plus.jpg" alt="" decoding="async" fetchpriority="low">
+            <h3>Яндекс Плюс в подарок</h3>
+            <p>Повышайте рейтинг доставок, чтобы пользоваться подпиской бесплатно. К подписке можно подключить ещё троих близких.</p>
+          </article>
+          <article style="--tint:#e5ebff">
+            <img src="assets/perk-friends.jpg" alt="" decoding="async" fetchpriority="low">
+            <h3>Реферальная программа</h3>
+            <p>Приглашайте друзей доставлять заказы с Яндекс Едой. За каждого друга, который станет партнёром, вы получите бонус.</p>
+          </article>
+        </div>
+        <p class="offer-source">Предложения для Екатеринбурга по данным <a href="https://eda.yandex.ru/partner/rabota/ekaterinburg#bonus" target="_blank" rel="noopener noreferrer">Яндекс Еды</a>.</p>
+      </div>
+    </section>
+    <section class="start" id="start" aria-labelledby="start-title">
+      <div class="wrap start-grid">
+        <h2 id="start-title">Как начать</h2>
+        <ol>
+          <li>
+            <h3>Откройте анкету</h3>
+            <p>Нажмите кнопку «Начать сотрудничество с Яндексом» вверху страницы или в конце этой инструкции. Если сначала откроются условия, перейдите оттуда к анкете. Введите свой номер телефона и подтвердите его кодом из СМС.</p>
+          </li>
+          <li>
+            <h3>Выберите город и способ доставки</h3>
+            <p>Укажите город, гражданство, дату рождения, имя и фамилию. Выберите, как будете доставлять заказы, и ознакомьтесь с условиями. Если анкета предложит визит в курьерский центр, выберите адрес и время и нажмите «Записаться».</p>
+          </li>
+          <li>
+            <h3>Зарегистрируйтесь в Яндекс Про</h3>
+            <p>Установите приложение, пройдите обучение и прочитайте памятку. Проверьте, какие документы нужны для оформления в вашем городе.</p>
+          </li>
+          <li>
+            <h3>Завершите оформление и получите экипировку</h3>
+            <p><strong>В курьерском центре.</strong> Придите в назначенное время с документами. Сотрудники проверят их, выдадут экипировку и помогут получить доступ к заказам.</p>
+            <p><strong>Онлайн.</strong> Если в городе нет центра, загрузите документы в Яндекс Про и пройдите фотоконтроль. Заберите форму в пункте выдачи Яндекс Маркета.</p>
+          </li>
+          <li>
+            <h3>Выберите первый слот</h3>
+            <p>Когда откроется доступ к заказам, выберите в Яндекс Про удобное время для доставок. В начале слота выйдите на линию и примите первый заказ в приложении.</p>
+          </li>
+        </ol>
+        <aside class="start-kit" aria-labelledby="kit-title">
+          <img src="assets/courier-start-web.webp" width="1774" height="887" alt="Смартфон с анкетой, паспорт и курьерская термосумка" decoding="async" fetchpriority="low">
+          <h3 id="kit-title">Что подготовить</h3>
+          <p>Возьмите смартфон с доступом к СМС и интернету. Список документов зависит от города, гражданства и способа оформления. Сверьте его в Яндекс Про или в курьерском центре.</p>
+          <details>
+            <summary>Документы для граждан России</summary>
+            <p>Подготовьте паспорт с регистрацией, ИНН и медицинскую книжку, если она есть.</p>
+            <p>Если вам 16–17 лет, понадобится согласие родителей. Уточните в курьерском центре, можно ли предъявить свидетельство о рождении вместо паспорта.</p>
+          </details>
+          <details>
+            <summary>Как пройти фотоконтроль</summary>
+            <p>В Яндекс Про откройте «Профиль» → «Диагностика» → «Фотоконтроль паспорта».</p>
+            <p>Сфотографируйте основной разворот паспорта и страницу с регистрацией. Затем сделайте селфи с паспортом в руках. Снимайте оригинал при хорошем освещении без вспышки. Для селфи снимите очки и головной убор, чтобы лицо было видно полностью.</p>
+          </details>
+          <a class="cta" href="https://reg.eda.yandex.ru/?advertisement_campaign=forms_for_agents&amp;user_invite_code=aa4f6fb0945d4304bf394c160d3a0004&amp;utm_content=blank" target="_blank" rel="noopener noreferrer">Начать сотрудничество с Яндексом <b>↗</b></a>
+        </aside>
+        <div class="start-help">
+          <h3>Остались вопросы?</h3>
+          <p>Напишите нам <a href="https://t.me/help_courier1" target="_blank" rel="noopener noreferrer">в Телеграме</a> или в поддержку Яндекс Про.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/sections.js"></script>
+  <footer><div class="wrap footer-in"><span>Информационная страница о подработке курьером.</span><a href="#services">Сервисы</a><a href="#benefits">Плюсы работы курьером</a><a href="#calculator">Калькулятор дохода</a><a href="#bonus">Бонусы и скидки</a><a href="#start">Как начать</a></div></footer>
+<script>
+(()=>{
+ const line=document.querySelector('.season-date');
+ const date=line.querySelector('time');
+ const format=new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'});
+ let midnight;
+ function refresh(){
+   const now=new Date();
+   date.textContent=format.format(now);
+   date.dateTime=date.textContent.split('.').reverse().join('-');
+   line.hidden=false;
+   const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+   clearTimeout(midnight);
+   midnight=setTimeout(refresh,next-now+100);
+ }
+ refresh();
+ window.addEventListener('pageshow',refresh);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh()});
+})();
+
+(()=>{
+ const garland=document.querySelector('.garland');
+ const fir=garland.querySelector('.fir');
+ const decor=garland.querySelector('.decor');
+ const toggle=document.querySelector('.lights-toggle');
+ let enabled=true, visible=false;
+ function syncLights(){
+   garland.classList.toggle('lit',enabled && visible && !document.hidden);
+ }
+ function setLights(on){
+   enabled=on;
+   syncLights();
+   toggle.setAttribute('aria-pressed',String(on));
+   toggle.textContent=on?'Выключить мерцание':'Включить мерцание';
+ }
+ toggle.addEventListener('click',()=>setLights(!enabled));
+ document.addEventListener('visibilitychange',syncLights);
+ new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   syncLights();
+ }).observe(garland);
+ function draw(){
+   const width=garland.clientWidth;
+   const small=garland.clientHeight<100;
+   const count=Math.max(2,Math.round(width/(small?100:156)));
+   const step=width/count;
+   fir.replaceChildren();
+   decor.replaceChildren();
+   for(let i=0;i<Math.ceil(width/(small?560:740));i++){
+     const img=new Image();
+     img.src='assets/fir-web.webp';
+     img.alt='';
+     fir.append(img);
+   }
+   function place(type,x,y){
+     const el=document.createElement('span');
+     el.className=type;
+     el.style.left=x+'px';
+     el.style.top=y+'%';
+     decor.append(el);
+     return el;
+   }
+   for(let i=0;i<count;i++){
+     const ball=place(i%2?'ball blue':'ball',(i+.5)*step,[65,48,58,68,49][i%5]);
+     const tilt=[-11,0,8,-5,0,13,-8,0][i%8];
+     ball.style.transformOrigin='50% -10%';
+     ball.style.transform=`translate(-50%,-50%) rotate(${tilt}deg)`;
+     const lights=small?2:4;
+     for(let j=0;j<lights;j++){
+       const n=i*lights+j;
+       const x=(i+.5+(j+.5)/lights*.6+.2)*step;
+       const star=place('spark',x%width,48+14*Math.sin(n*2.35));
+       const speed=1.9+n%5*.39;
+       star.style.setProperty('--period',2*Math.PI/speed+'s');
+       star.style.setProperty('--delay',-n*2.39/speed+'s');
+     }
+   }
+ }
+ setLights(true);
+ new ResizeObserver(draw).observe(garland);
+})();
+
+(()=>{
+ const carousel=document.querySelector('.carousel');
+ const panel=carousel.querySelector('.slides');
+ const slides=[...panel.children];
+ const dots=[...carousel.querySelectorAll('.dots button')];
+ let current=0, timer, start, visible=false;
+ for(const button of carousel.querySelectorAll('.slide-open')){
+   const dialog=document.getElementById(button.getAttribute('aria-controls'));
+   button.onclick=()=>{
+     clearTimeout(timer);
+     dialog.showModal();
+     dialog.scrollTop=0;
+   };
+   dialog.addEventListener('close',schedule);
+   button.addEventListener('focus',()=>clearTimeout(timer));
+   button.addEventListener('blur',schedule);
+ }
+ function schedule(){
+   clearTimeout(timer);
+   if(visible && !document.hidden && !document.querySelector('.slide-dialog[open]'))
+     timer=setTimeout(()=>select(current+1),current===3?9000:5000);
+ }
+ function select(index){
+   schedule();
+   const next=(index+slides.length)%slides.length;
+   if(next===current) return;
+   const direction=next===(current+1)%slides.length ? 1 : -1;
+   const outgoing=slides[current], incoming=slides[next];
+   current=next;
+   slides.forEach((slide,i)=>{
+     slide.getAnimations().forEach(animation=>animation.cancel());
+     slide.setAttribute('aria-hidden',i!==current);
+     dots[i].setAttribute('aria-current',i===current);
+   });
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   function frame(offset){
+     return {visibility:'visible',transform:`translateX(${offset*100}%)`};
+   }
+   const timing={duration:560,easing:'cubic-bezier(.4,0,.2,1)'};
+   if(reduced){
+     const fade={duration:440,easing:'ease-in-out'};
+     outgoing.animate([{visibility:'visible'},{visibility:'visible'}],fade);
+     incoming.animate([{opacity:0,zIndex:1},{opacity:1,zIndex:1}],fade);
+   }else{
+     outgoing.animate([frame(0),frame(-direction)],timing);
+     incoming.animate([frame(direction),frame(0)],timing);
+   }
+ }
+ carousel.querySelector('.prev').onclick=()=>select(current-1);
+ carousel.querySelector('.next').onclick=()=>select(current+1);
+ dots.forEach((dot,i)=>dot.onclick=()=>select(i));
+ carousel.addEventListener('keydown',e=>{
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+     e.preventDefault();
+     select(current+(e.key==='ArrowRight'?1:-1));
+   }
+ });
+ panel.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary || e.button!==0 || e.target.closest('button')) return;
+   panel.setPointerCapture(e.pointerId);
+   start=e.clientX;
+
+ });
+ panel.addEventListener('pointerup',e=>{
+   if(!e.isPrimary || start===undefined) return;
+   const delta=e.clientX-start;
+   start=undefined;
+   if(Math.abs(delta)>32) select(current+(delta<0?1:-1));
+
+ });
+ panel.addEventListener('pointercancel',()=>{start=undefined});
+ document.addEventListener('visibilitychange',schedule);
+ new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   schedule();
+ }).observe(carousel);
+})();
+</script></body>
+</html>
+
+
